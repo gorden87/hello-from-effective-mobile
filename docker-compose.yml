@@ -1,20 +1,23 @@
 services:
   backend:
-    build: ./backend
-    container_name: python-http-server
+    build:
+      context: ./backend
+      args:
+        PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.11-alpine}
+    container_name: ${BACKEND_CONTAINER_NAME:-python-http-server}
     networks:
-      - app-network
+      - ${NETWORK_NAME:-app-network}
     restart: unless-stopped
 
   nginx:
-    image: nginx:alpine
-    container_name: nginx-reverse-proxy
+    image: ${NGINX_IMAGE:-nginx:alpine}
+    container_name: ${NGINX_CONTAINER_NAME:-nginx-reverse-proxy}
     ports:
-      - "80:80"
+      - "${NGINX_HOST_PORT:-80}:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
     networks:
-      - app-network
+      - ${NETWORK_NAME:-app-network}
     depends_on:
       - backend
     restart: unless-stopped
