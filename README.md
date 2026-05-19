@@ -1,6 +1,6 @@
 # Простой HTTP-сервер с Nginx reverse proxy
 
-Проект демонстрирует простой HTTP-сервер на Python, спрятанный за Nginx reverse proxy. Сервер отвечает на корневой путь текстом "Hello from Effective Mobile!". Архитектура построена с использованием Docker и Docker Compose.
+Проект демонстрирует простой HTTP-сервер на Python, спрятанный за Nginx reverse proxy. Сервер отвечает на корневой путь "/" текстом "Hello from Effective Mobile!". Архитектура построена с использованием Docker и Docker Compose.
 
 ## Архитектура
 
@@ -37,7 +37,7 @@
 
 ## Пошаговая инструкция запуска
 
-1. Клонируйте репозиторий (если нужно) и перейдите в директорию проекта.
+1. Клонируйте репозиторий и перейдите в директорию проекта.
 
 2. Убедитесь, что файлы `docker-compose.yml`, `backend/Dockerfile`, `backend/app.py`, `nginx/nginx.conf` и `.env` присутствуют.
 
